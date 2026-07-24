@@ -1,13 +1,20 @@
 # Games Contribution Guide (دليل إضافة الألعاب)
 
-You can contribute and add new games to the **Dastet Al3ab** platform either via a **Github Pull Request** (highly recommended) or by submitting a formatted **Email** through our Creator Dashboard.
+[📌 Main Portal](../README.md) | [💻 Local Setup Guide](./local-development.md) | [🏗️ Architecture](./architecture.md) | [📱 Android TWA Build](./android-twa-build.md) | [💻 Code Contribution Guide](./CONTRIBUTING-CODE.md)
 
-## Method 1: Add a game manually via Github (Highly Recommended!) 🛠️
+---
 
-If you are a developer and prefer writing JSON files yourself, you can create a Pull Request directly on Github. This gives you 100% control, is processed much faster, and gets you an official Contributor Badge!
+You can contribute and add new mini-games or party decks to the **Dastet Al3ab** platform either via a **GitHub Pull Request** (recommended) or by submitting a formatted **Email** through our built-in Creator Dashboard.
 
-### Step 1: Create the game configuration file
-Inside the `src/data/games/` directory, create a file named after your game (e.g. `my-cool-game.json`):
+---
+
+## Method 1: Add a Game Manually via GitHub (Recommended!) 🛠️
+
+Adding a game via JSON files on GitHub gives you 100% control, is processed immediately upon PR merge, and earns you an official Contributor Badge!
+
+### Step 1: Create the Game Configuration File
+
+Inside the `src/data/games/` directory, create a JSON file named after your game (e.g., `my-cool-game.json`):
 
 ```json
 {
@@ -28,36 +35,39 @@ Inside the `src/data/games/` directory, create a file named after your game (e.g
 }
 ```
 
-### Configuration Properties Explanation:
+### Configuration Properties Reference:
 
-- **`id`**: A unique identifier for the game in English without spaces (use `-` instead).
-- **`title`**: The game name that will appear to players (can be in Arabic).
-- **`author`**: The name of the game creator/developer.
-- **`mode`**: Play mode. Options:
-  - `individual`: Individual mode (every person for themselves).
+- **`id`**: A unique identifier string in English without spaces (use hyphens, e.g. `egyptian-trivia`).
+- **`title`**: The display title of the game shown to players (supports Arabic & English).
+- **`author`**: Creator/Developer name.
+- **`mode`**: Game mode:
+  - `individual`: Individual mode (every player for themselves).
   - `multi-team`: Multi-team mode (playing in teams).
-- **`engineTemplate`**: The engine type used for the game. Options:
-  - `classic`: Turn-based classic texts.
-  - `mcq`: Question and Answer (requires cards formatted with `question`, `options`, and `answer`).
-  - `hot-potato`: Pass the phone before it explodes.
-  - `taboo`: Forbidden words (requires cards formatted with `word` and `forbidden`).
-  - `imposter`: Spyfall/Imposter (locations and spies).
-- **`turnStrategy`**: The answering/turn system (usually used with `classic`, `mcq`, `taboo`). Options:
-  - `sequential`: By turn (a specific person or team answers).
-  - `open`: Open format (the question is for everyone, fastest to answer gets the point).
-- **`themeColor`**: The theme color in HEX format (e.g. `#FF5733`).
-- **`logo`**: The game logo/icon, preferably an emoji (e.g. 🔥, 💣).
-- **`hasTimer`**: Does the game have a timer? (`true` or `false`).
-- **`defaultTimerSeconds`**: The default time in seconds for a single turn (if `hasTimer` is `true`).
-- **`isTimerCustomizable`**: Can players change the timer before the game starts? (`true` or `false`).
-- **`allowElimination`**: Enable the elimination system where losing players get kicked out (`true` or `false`).
-- **`instructions`**: The instructions and rules that will appear to players before starting.
-- **`cardsFile`**: The name of the cards file for this game (e.g. `my-cool-game-cards.json`).
+- **`engineTemplate`**: Engine archetype:
+  - `classic`: Turn-based text cards.
+  - `mcq`: Question & Answer (requires cards with `question`, `options`, and `answer`).
+  - `hot-potato`: Pass the phone before time expires.
+  - `taboo`: Forbidden words (requires cards with `word` and `forbidden`).
+  - `imposter`: Imposter / Spyfall mode.
+- **`turnStrategy`**: Answering rules:
+  - `sequential`: Player-by-player turns.
+  - `open`: Free-for-all open response.
+- **`themeColor`**: HEX accent color (e.g. `#FF5733`).
+- **`logo`**: Visual emoji symbol (e.g. 🔥, 💣).
+- **`hasTimer`**: Boolean (`true` / `false`) indicating if turn timer is enabled.
+- **`defaultTimerSeconds`**: Default timer length in seconds.
+- **`isTimerCustomizable`**: Can players adjust the timer before starting?
+- **`allowElimination`**: Enables player elimination system upon incorrect answers.
+- **`instructions`**: Gameplay rules shown in the instruction modal.
+- **`cardsFile`**: Filename of the associated cards dataset in `src/data/cards/`.
 
-### Step 2: Create the cards file
-Inside the `src/data/cards/` directory, create a file matching the `cardsFile` property (e.g. `my-cool-game-cards.json`). The format differs based on the chosen engine:
+---
 
-**If the engine is Classic, Hot Potato, or Imposter (Array of strings):**
+### Step 2: Create the Cards File
+
+Inside `src/data/cards/`, create a JSON file matching your `cardsFile` property (e.g., `my-cool-game-cards.json`).
+
+**For Classic, Hot Potato, or Imposter Engines (Array of strings):**
 ```json
 [
   "Challenge 1",
@@ -66,7 +76,7 @@ Inside the `src/data/cards/` directory, create a file matching the `cardsFile` p
 ]
 ```
 
-**If the engine is MCQ (Question and Answer):**
+**For MCQ Engines (Question & Options):**
 ```json
 [
   {
@@ -77,7 +87,7 @@ Inside the `src/data/cards/` directory, create a file matching the `cardsFile` p
 ]
 ```
 
-**If the engine is Taboo (Forbidden words):**
+**For Taboo Engines (Word & Forbidden Terms):**
 ```json
 [
   {
@@ -87,15 +97,31 @@ Inside the `src/data/cards/` directory, create a file matching the `cardsFile` p
 ]
 ```
 
-### Step 3: Create a Pull Request
-Push both files in the same commit, and create a Pull Request to be reviewed and merged into the main platform!
+---
+
+### Step 3: Test and Submit Pull Request
+
+1. Test your new game locally by following the [Local Development Guide](./local-development.md).
+2. Commit both JSON files (`src/data/games/` and `src/data/cards/`).
+3. Submit a Pull Request targeting `main`.
 
 ---
 
-## Method 2: Submitting via Email 📧
+## Method 2: Submitting via Creator Dashboard (Email) 📧
 
-If you do not want to use GitHub, you can use our Creator Dashboard in the app.
-1. Open the Dastet Al3ab app and click on **Add Game** (or navigate to `/creator`).
-2. Select the **Email Submission Tab**.
-3. Fill in the form with your game's details and cards.
-4. Click Submit. This will automatically format your game correctly and open your default email client so you can send it to us for manual addition!
+If you prefer not using Git:
+1. Open Dastet Al3ab in your browser or Android app.
+2. Navigate to **Add Game** (`/creator`).
+3. Select **Email Submission**.
+4. Fill in game rules and cards using the interactive builder form.
+5. Click **Submit** to launch your email client with pre-formatted JSON data sent directly to our maintainers!
+
+---
+
+## 📄 Related Documents
+
+- [Main Landing Page](../README.md)
+- [System Architecture & PWA-to-TWA Workflow](./architecture.md)
+- [Local Web Development Guide](./local-development.md)
+- [Android TWA Build Pipeline](./android-twa-build.md)
+- [Code Contribution Guide](./CONTRIBUTING-CODE.md)

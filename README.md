@@ -1,109 +1,129 @@
-# Dastet Al3ab - The Ultimate Egyptian Summer Party Games Bundle 🏖️🎮
+# Dastet Al3ab (دستة ألعاب) 🏖️🎮
 
-**Dastet Al3ab** is the ultimate, offline-first party game platform designed to save your Egyptian summer trips, Sahel hangouts, and beach nights! It is a Progressive Web App (PWA) that houses a diverse collection of card games, trivia, forbidden words, and social challenges—all running fully client-side on your phone with zero internet required once installed.
+![Dastet Al3ab Banner](public/dasta-with-bg.png)
 
-The platform is designed as a **Git-Backed Serverless App**: games and decks are defined as simple JSON files. Adding a new game instantly makes it available to all players worldwide without needing database setups or backend servers.
+> **The Ultimate Offline-First Egyptian Summer Party Game Hub & Android TWA Container**
 
----
-
-## 🌟 Key Features
-
-- **Offline-First PWA (العمل دون اتصال)**: Fully supports service-worker caching. You can install it on your phone's home screen and play in remote beach camps, summer homes, or road trips without cellular connection.
-- **Minimalist & Calm UI (هوية بصرية هادئة وبسيطة)**: Styled with a sleek, monochromatic slate-950 backdrop, high-contrast typography, and a single elegant accent color for primary actions, keeping the gameplay relaxed, readable, and easy on the eyes.
-- **Arabic & English Support**: Switch languages at runtime with full RTL/LTR support.
-- **Zero-Cost Scaling**: Since there is no database server, the entire application compiles to static assets reading raw JSON files directly, keeping hosting costs at absolute zero.
+[![Next.js](https://img.shields.io/badge/Next.js-16.2.9-000000?style=for-the-badge&logo=nextdotjs&logoColor=white)](https://nextjs.org/)
+[![React](https://img.shields.io/badge/React-19.0.0-61DAFB?style=for-the-badge&logo=react&logoColor=black)](https://react.dev/)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-v4.0-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
+[![Vercel](https://img.shields.io/badge/Hosted_on-Vercel-000000?style=for-the-badge&logo=vercel&logoColor=white)](https://vercel.com/)
+[![Android TWA](https://img.shields.io/badge/Mobile-Android_TWA-3DDC84?style=for-the-badge&logo=android&logoColor=white)](https://developer.chrome.com/docs/android/trusted-web-activity/)
+[![Bubblewrap CLI](https://img.shields.io/badge/Packaged_with-Bubblewrap_CLI-4285F4?style=for-the-badge&logo=googlechrome&logoColor=white)](https://github.com/GoogleChromeLabs/bubblewrap)
 
 ---
 
-## 🛠️ The DRY Architecture (كيفية تصميم الألعاب)
+## 🌟 Pitch & Overview
 
-We strictly separate **state logic** from **presentation markup** to make it incredibly simple for contributors to build new game modes.
+**Dastet Al3ab** (دستة ألعاب) is an offline-first party game hub built for Sahel hangouts, Egyptian summer trips, beach camps, and road trips. It houses a diverse collection of card games, trivia, forbidden words (Taboo), hot potato, and social challenges—all running **100% client-side with zero backend database requirement**.
+
+The application is deployed on Vercel as a Progressive Web App (PWA) and packaged as a native Android application using Google's Trusted Web Activity (TWA) framework via **Bubblewrap CLI**. Once installed on a mobile device or home screen, games can be played completely offline without internet connectivity.
+
+---
+
+## 📚 Documentation Portal
+
+Explore our complete developer & contributor documentation suite:
+
+| Document | Description |
+| :--- | :--- |
+| 🏗️ **[System Architecture & Workflow](./docs/architecture.md)** | Explains Next.js PWA-to-TWA architecture, instant Vercel over-the-air updates, and Digital Asset Links (`assetlinks.json`) verification. |
+| 💻 **[Local Development Guide](./docs/local-development.md)** | Instructions for setting up the web app locally, running the dev server, and auditing Service Worker offline features. |
+| 📱 **[Android TWA Build Pipeline](./docs/android-twa-build.md)** | Comprehensive guide for Bubblewrap CLI, JDK 17 setup, keystore signing, `.aab` production bundles, and Play Store releases. |
+| 🔒 **[Code Contribution Guide](./docs/CONTRIBUTING-CODE.md)** | Repository infrastructure guidelines, TypeScript/Tailwind standards, PR conventions, and strict security rules. |
+| 🎮 **[Games Contribution Guide](./docs/CONTRIBUTING-GAMES.md)** | Step-by-step tutorial on creating new game JSON engines, card datasets, and submitting games via GitHub or Creator Dashboard. |
+
+---
+
+## ⚡ Quick Start (Web)
+
+Get up and running in 3 simple terminal commands:
+
+```bash
+git clone https://github.com/Imhotep-Tech/dastet-al3ab.git
+cd dastet-al3ab
+npm install && npm run dev
+```
+
+Open `http://localhost:3000` in your browser to start playing and testing locally.
+
+---
+
+## 📂 Repository Structure
+
+```text
+dastet-al3ab/
+├── docs/                        # Complete technical & contribution documentation
+│   ├── architecture.md          # PWA-to-TWA workflow & Vercel deployment architecture
+│   ├── local-development.md     # Web environment setup & PWA testing guide
+│   ├── android-twa-build.md     # Bubblewrap CLI & Play Store release build pipeline
+│   ├── CONTRIBUTING-CODE.md     # Code standards, security safeguards & PR workflow
+│   └── CONTRIBUTING-GAMES.md    # Guide for adding new mini-games & cards
+├── public/                      # Static web assets & service worker outputs
+│   ├── .well-known/             # Digital Asset Links verification (assetlinks.json)
+│   ├── manifest.json            # Web App Manifest
+│   ├── sw.js                    # Compiled Serwist offline Service Worker
+│   └── dasta.png                # Application logos & launcher icons
+├── src/                         # Next.js App Router source code
+│   ├── app/                     # Next.js App Router pages (Home, Game Dispatcher, Creator)
+│   ├── components/              # Reusable UI components & BaseEngineLayout wrapper
+│   ├── data/                    # JSON Game configurations (games/) & Card decks (cards/)
+│   ├── engines/                 # Game engine components (Classic, MCQ, Taboo, Imposter)
+│   ├── hooks/                   # Custom state hooks (useGameEngine.ts)
+│   └── utils/                   # Helper functions (gameUtils.ts)
+├── twa-manifest.json            # Bubblewrap Android TWA package manifest
+├── package.json                 # Project dependencies & build scripts
+└── next.config.mjs              # Next.js configuration wrapped with @serwist/next
+```
+
+---
+
+## 🛠️ Game Engine Architecture (DRY Model)
+
+Game state and presentation logic are decoupled cleanly through a unified custom hook and layout wrapper:
 
 ```mermaid
 graph TD
-    A[Game Configuration JSON] -->|Loaded in Page| B(GameDispatcher)
-    B -->|Resolves Template| C[Your Custom Game Engine]
+    A[Game Config JSON] -->|Loaded via ID| B(GameDispatcher)
+    B -->|Resolves Template| C[Custom Game Engine Component]
     C -->|Hook Call| D(useGameEngine)
-    C -->|Renders UI Card| E(BaseEngineLayout)
-    D -->|Provides turns, scores, state| C
-    E -->|Wraps game card in UI template| C
+    C -->|Renders UI Frame| E(BaseEngineLayout)
+    D -->|Provides turns, timers, scores| C
+    E -->|Provides sticky header, scoreboard, modals| C
 ```
 
-### 1. The Core Hook: `useGameEngine.ts`
-The [useGameEngine.ts](file:///Users/karimbassem/code/imhotep_tech/dasta/src/hooks/useGameEngine.ts) hook acts as the state manager. It exposes:
-- **Game Setup Phase**: Tracks players, customizable timers, and team setups.
-- **Turn Strategy**: Sequential (player-by-player) or open (free-for-all).
-- **Core Action States**: `activeEntityIndex` (whose turn it is), timer ticking, card index tracking, elimination status, and game-over resolution.
-- **Score Updates**: Simple wrappers like `handleCorrect()` or `handleWrong()` to modify player scores automatically based on the setup configurations.
+### Creating a Custom Game Engine
 
-### 2. The Layout Wrapper: `BaseEngineLayout.tsx`
-The [BaseEngineLayout.tsx](file:///Users/karimbassem/code/imhotep_tech/dasta/src/components/BaseEngineLayout.tsx) wrapper encapsulates the unified UI boilerplate:
-- sticky header navigation with back buttons and instructions button.
-- A horizontal player score bar showing active/inactive states and eliminated players.
-- Modal dialogs for instructions (`InstructionsModal`) and end-game summaries (`GameOver`).
+Engine components wrap their game card UI inside `BaseEngineLayout` while deriving turn/score state from `useGameEngine`:
 
-### 🚀 How to Add a New Game Mode in 5 Minutes
-If you want to build a completely new game engine, you don't need to write setup fields, navigation code, or scoreboards. Simply do this:
+```tsx
+import { useGameEngine } from "@/hooks/useGameEngine";
+import BaseEngineLayout from "@/components/BaseEngineLayout";
 
-1. Create your component under `src/engines/` (e.g. `MyNewGameEngine.tsx`).
-2. Instantiate the engine state via the hook and wrap your custom card interface in the layout:
-   ```tsx
-   import { useGameEngine } from "@/hooks/useGameEngine";
-   import BaseEngineLayout from "@/components/BaseEngineLayout";
+export default function CustomGameEngine({ config }) {
+  const engineState = useGameEngine(config);
+  const currentCard = config.cards[engineState.currentCardIndex];
 
-   export default function MyNewGameEngine({ config }) {
-     const engineState = useGameEngine(config);
-     const currentCard = config.cards[engineState.currentCardIndex];
-
-     return (
-       <BaseEngineLayout config={config} engineState={engineState}>
-         {/* Your Custom Game Card UI Here */}
-         <div className="bg-slate-900 border border-slate-800 p-8 rounded-3xl text-center">
-           <h2 className="text-2xl font-black mb-4">{currentCard.question}</h2>
-           <button onClick={engineState.handleCorrect} className="bg-indigo-600 hover:bg-indigo-500 text-white font-bold px-6 py-2 rounded-xl">
-             إجابة صحيحة
-           </button>
-         </div>
-       </BaseEngineLayout>
-     );
-   }
-   ```
-3. Map your new template string to the engine component in [GameDispatcher.tsx](file:///Users/karimbassem/code/imhotep_tech/dasta/src/engines/GameDispatcher.tsx).
+  return (
+    <BaseEngineLayout config={config} engineState={engineState}>
+      <div className="bg-slate-900 border border-slate-800 p-8 rounded-3xl text-center">
+        <h2 className="text-2xl font-black mb-4">{currentCard.question}</h2>
+        <button 
+          onClick={engineState.handleCorrect} 
+          className="bg-indigo-600 hover:bg-indigo-500 text-white font-bold px-6 py-2 rounded-xl"
+        >
+          إجابة صحيحة
+        </button>
+      </div>
+    </BaseEngineLayout>
+  );
+}
+```
 
 ---
 
-## 🤝 How to Contribute Content (إضافة ألعاب جديدة)
+## 📄 License & Maintainers
 
-You can add new games or card decks to the **Dastet Al3ab** package in two ways:
+Maintained with passion by **[Imhotep Tech](https://github.com/Imhotep-Tech)** 🌴✨.
 
-### 1. Via GitHub Pull Requests (Highly Recommended!)
-1. Fork the repository [Imhotep-Tech/dastet-al3ab](https://github.com/Imhotep-Tech/dastet-al3ab).
-2. Add your game settings configuration under `src/data/games/` (e.g., `my-game.json`).
-3. Add your questions or game cards list under `src/data/cards/` (e.g., `my-game-cards.json`).
-4. Commit and submit a PR to be merged!
-
-### 2. Via Email Form
-If you aren't familiar with Git, open the app, navigate to `/creator` (Add Game), fill in your questions/rules using the form, and click **Submit**. It will prepare a pre-formatted email to send directly to us for inclusion.
-
-For more details, check out:
-- [Code Contribution Guide (docs/CONTRIBUTING-CODE.md)](./docs/CONTRIBUTING-CODE.md)
-- [Content Addition Guide (docs/CONTRIBUTING-GAMES.md)](./docs/CONTRIBUTING-GAMES.md)
-
----
-
-## 🚀 Local Development (التشغيل محلياً)
-
-### Setup
-1. Install dependencies:
-   ```bash
-   npm install
-   ```
-2. Launch the developer server:
-   ```bash
-   npm run dev
-   ```
-3. Open `http://localhost:3000` in your web browser.
-
----
-
-Coded with passion by **Imhotep Tech** 🌴✨. Let's make this summer unforgettable!
+Contributions are welcome! Check out our [Code Contribution Guide](./docs/CONTRIBUTING-CODE.md) and [Games Contribution Guide](./docs/CONTRIBUTING-GAMES.md) to get started.
