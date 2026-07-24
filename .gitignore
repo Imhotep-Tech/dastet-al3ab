@@ -1,6 +1,6 @@
-# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
-
-# dependencies
+# ==========================================
+# Dependencies & Frameworks
+# ==========================================
 /node_modules
 /.pnp
 .pnp.*
@@ -10,32 +10,51 @@
 !.yarn/releases
 !.yarn/versions
 
-# testing
+# Testing
 /coverage
 
-# next.js
+# Next.js & Deployments
 /.next/
 /out/
-
-# production
 /build
+.vercel
 
-# misc
-.DS_Store
-*.pem
-
-# debug
+# Debug Logs
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 .pnpm-debug.log*
 
-# env files (can opt-in for committing if needed)
+# Environment Variables & Secrets
 .env*
+*.pem
 
-# vercel
-.vercel
-
-# typescript
+# Typescript & OS Misc
 *.tsbuildinfo
 next-env.d.ts
+.DS_Store
+Thumbs.db
+
+# ==========================================
+# Bubblewrap & Android TWA (Open Source Safe)
+# ==========================================
+
+# 1. CRITICAL: Never commit signing keys or temporary signatures
+*.keystore
+*.jks
+*.p12
+*.idsig
+.bubblewrap/
+
+# 2. Ignore compiled binaries & local build output
+*.aab
+*.apk
+build/
+app/build/
+.gradle/
+captures/
+manifest-checksum.txt
+
+# 3. IDE Configurations
+.idea/
+*.iml
