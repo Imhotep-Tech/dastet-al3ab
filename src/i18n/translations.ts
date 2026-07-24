@@ -65,7 +65,9 @@ export const translations = {
     installIOSStep1: "1. اضغط على زر المشاركة",
     installIOSStep2: "2. اختر 'إضافة إلى الشاشة الرئيسية' (Add to Home Screen)",
     installIOSStep3: "3. اضغط على 'إضافة' (Add)",
-    footerDownload: "تنزيل التطبيق"
+    footerDownload: "تنزيل التطبيق",
+    footerPrivacy: "سياسة الخصوصية",
+    privacyTitle: "سياسة الخصوصية"
   },
   en: {
     heroTitle: "Dastet Al3ab",
@@ -133,7 +135,9 @@ export const translations = {
     installIOSStep1: "1. Tap the Share button",
     installIOSStep2: "2. Tap 'Add to Home Screen'",
     installIOSStep3: "3. Tap 'Add'",
-    footerDownload: "Download App"
+    footerDownload: "Download App",
+    footerPrivacy: "Privacy Policy",
+    privacyTitle: "Privacy Policy"
   }
 };
 

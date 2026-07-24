@@ -18,7 +18,7 @@ export async function GET() {
     console.error("Error reading games directory for sitemap:", error);
   }
 
-  const staticPaths = ["", "/play", "/creator", "/updates"];
+  const staticPaths = ["", "/play", "/creator", "/updates", "/privacy"];
   const currentDate = new Date().toISOString().split("T")[0];
   
   const xml = `<?xml version="1.0" encoding="UTF-8"?>

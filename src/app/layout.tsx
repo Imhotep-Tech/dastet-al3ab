@@ -17,6 +17,7 @@ export const metadata: Metadata = {
   },
 };
 
+import Link from "next/link";
 import SyncButton from "@/components/SyncButton";
 import InstallBanner from "@/components/InstallBanner";
 import ServiceWorkerRegister from "@/components/ServiceWorkerRegister";
@@ -41,7 +42,13 @@ export default function RootLayout({
         <ServiceWorkerRegister />
         <footer className="w-full bg-[#02020f] border-t border-slate-900 py-6 mt-auto">
           <div className="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-4">
-            <p className="text-slate-500 text-sm">© 2026 Imhotep Tech. جميع الحقوق محفوظة.</p>
+            <div className="flex items-center gap-4 text-slate-500 text-sm">
+              <p>© 2026 Imhotep Tech. جميع الحقوق محفوظة.</p>
+              <span>•</span>
+              <Link href="/privacy" className="hover:text-indigo-400 transition-colors underline">
+                سياسة الخصوصية (Privacy Policy)
+              </Link>
+            </div>
             <SyncButton />
           </div>
           </footer>
