@@ -1,0 +1,17 @@
+{
+  "id": "fact-or-fake",
+  "engineTemplate": "mcq",
+  "mode": "individual",
+  "title": "حقيقة ولا فبركة؟",
+  "author": "Imhotep Tech",
+  "hasTimer": true,
+  "defaultTimerSeconds": 20,
+  "isTimerCustomizable": true,
+  "allowElimination": false,
+  "themeColor": "#0ea5e9",
+  "logo": "🧐",
+  "instructions": "قدامك معلومتين في كل سؤال.. واحدة فيهم حقيقة مثبتة وواحدة فبركة ومتحورة تماماً!\n\nالسن: +9 | الوقت: 20 دقيقة | اللعيبة: +2\n\nطريقة اللعب:\n1. هيظهرلك سؤال فيه معلومتين.\n2. فكر كويس وميّز المعلومة الحقيقية من الفبركة.\n3. اختار المعلومة الحقيقية واجمع نقط لفرقتك أو لنفسك!\n4. خلي بالك، المعلومة الحقيقية ممكن تكون عجيبة وصعبة التصديق.. والفبركة شكلها مقنع جداً!",
+  "turnStrategy": "open",
+  "allowPass": true,
+  "cardsFile": "fact-or-fake-cards.json"
+}
