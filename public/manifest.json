@@ -1,21 +1,31 @@
 {
+  "id": "/",
   "name": "Dastet Al3ab",
   "short_name": "Dastet Al3ab",
   "description": "منصة Dastet Al3ab المفتوحة المصدر لألعاب الحفلات والتجمعات",
   "start_url": "/",
   "display": "standalone",
+  "orientation": "any",
   "background_color": "#020617",
   "theme_color": "#020617",
   "icons": [
     {
       "src": "/dasta.png",
       "sizes": "192x192",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any"
     },
     {
       "src": "/dasta.png",
       "sizes": "512x512",
-      "type": "image/png"
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/dasta-with-bg.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
     }
   ]
 }
