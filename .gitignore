@@ -51,6 +51,7 @@ Thumbs.db
 *.apk
 build/
 app/build/
+android-app/build/
 .gradle/
 captures/
 manifest-checksum.txt

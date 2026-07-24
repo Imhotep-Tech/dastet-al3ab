@@ -71,6 +71,7 @@ dastet-al3ab/
 │   ├── engines/                 # Game engine components (Classic, MCQ, Taboo, Imposter)
 │   ├── hooks/                   # Custom state hooks (useGameEngine.ts)
 │   └── utils/                   # Helper functions (gameUtils.ts)
+├── android-app/                 # Android TWA Gradle project module (Bubblewrap CLI)
 ├── twa-manifest.json            # Bubblewrap Android TWA package manifest
 ├── package.json                 # Project dependencies & build scripts
 └── next.config.mjs              # Next.js configuration wrapped with @serwist/next

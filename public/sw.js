@@ -2154,13 +2154,66 @@ This is generally NOT safe. Learn more at https://bit.ly/wb-precache`);
   new eR({
     precacheEntries: [
       {
+        revision: "ecdcd1062da7b107d216cb9b9df8b1e3",
+        url: "/_next/static/-MvMFR8XV3-k-AbKU323G/_buildManifest.js",
+      },
+      {
+        revision: "b6652df95db52feb4daf4eca35380933",
+        url: "/_next/static/-MvMFR8XV3-k-AbKU323G/_ssgManifest.js",
+      },
+      {
         revision: null,
         url: "/_next/static/chunks/4bd1b696-215e5051988c3dde.js",
       },
+      { revision: null, url: "/_next/static/chunks/530-52cfbb3658987b1b.js" },
       { revision: null, url: "/_next/static/chunks/838-1c1512da77c19d3b.js" },
       {
         revision: null,
-        url: "/_next/static/chunks/app/_global-error/page-d7334116841315ac.js",
+        url: "/_next/static/chunks/app/%5BgameId%5D/page-8fe3e3ad68b25814.js",
+      },
+      {
+        revision: null,
+        url: "/_next/static/chunks/app/_global-error/page-eea4b0c7afc39841.js",
+      },
+      {
+        revision: null,
+        url: "/_next/static/chunks/app/_not-found/page-022f9cb10a7f98d3.js",
+      },
+      {
+        revision: null,
+        url: "/_next/static/chunks/app/creator/page-4feda82ee3b4da81.js",
+      },
+      {
+        revision: null,
+        url: "/_next/static/chunks/app/error-b8792a991414a0bb.js",
+      },
+      {
+        revision: null,
+        url: "/_next/static/chunks/app/global-error-cd5272d383f5dd26.js",
+      },
+      {
+        revision: null,
+        url: "/_next/static/chunks/app/layout-6ecf5615f35b222a.js",
+      },
+      {
+        revision: null,
+        url: "/_next/static/chunks/app/page-426b4f39b1a14199.js",
+      },
+      {
+        revision: null,
+        url: "/_next/static/chunks/app/play/page-aab50a5e6b2a01d0.js",
+      },
+      {
+        revision: null,
+        url: "/_next/static/chunks/app/privacy/page-2f849cf89553d327.js",
+      },
+      {
+        revision: null,
+        url: "/_next/static/chunks/app/sitemap.xml/route-eea4b0c7afc39841.js",
+      },
+      {
+        revision: null,
+        url: "/_next/static/chunks/app/updates/page-de5c952adec07515.js",
       },
       {
         revision: null,
@@ -2168,24 +2221,24 @@ This is generally NOT safe. Learn more at https://bit.ly/wb-precache`);
       },
       {
         revision: null,
-        url: "/_next/static/chunks/main-app-f41dd42eab0fa40a.js",
+        url: "/_next/static/chunks/main-app-0714c8f751d94dc0.js",
       },
       { revision: null, url: "/_next/static/chunks/main-ccf4592768a6e574.js" },
       {
         revision: null,
-        url: "/_next/static/chunks/next/dist/client/components/builtin/app-error-d7334116841315ac.js",
+        url: "/_next/static/chunks/next/dist/client/components/builtin/app-error-eea4b0c7afc39841.js",
       },
       {
         revision: null,
-        url: "/_next/static/chunks/next/dist/client/components/builtin/forbidden-d7334116841315ac.js",
+        url: "/_next/static/chunks/next/dist/client/components/builtin/forbidden-eea4b0c7afc39841.js",
       },
       {
         revision: null,
-        url: "/_next/static/chunks/next/dist/client/components/builtin/global-error-007c0dfa76159500.js",
+        url: "/_next/static/chunks/next/dist/client/components/builtin/not-found-eea4b0c7afc39841.js",
       },
       {
         revision: null,
-        url: "/_next/static/chunks/next/dist/client/components/builtin/unauthorized-d7334116841315ac.js",
+        url: "/_next/static/chunks/next/dist/client/components/builtin/unauthorized-eea4b0c7afc39841.js",
       },
       {
         revision: "846118c33b2c0e922d7b3a7676f81f6f",
@@ -2193,15 +2246,20 @@ This is generally NOT safe. Learn more at https://bit.ly/wb-precache`);
       },
       {
         revision: null,
-        url: "/_next/static/chunks/webpack-70c336f9a46f13b1.js",
+        url: "/_next/static/chunks/webpack-fb9cb60cb3339f75.js",
+      },
+      { revision: null, url: "/_next/static/css/4e22891405658e32.css" },
+      {
+        revision: "cec73543deed2c5a2aad442c82408919",
+        url: "/_next/static/media/01f0c602c274ea55-s.p.woff2",
       },
       {
-        revision: "e0c326942de70dbaca2d57ae159111d4",
-        url: "/_next/static/myS5Rte8gMg218lFEL8xa/_buildManifest.js",
+        revision: "8189abd2eb7f5085239289d0dd04da02",
+        url: "/_next/static/media/350b852752f8489d-s.p.woff2",
       },
       {
-        revision: "b6652df95db52feb4daf4eca35380933",
-        url: "/_next/static/myS5Rte8gMg218lFEL8xa/_ssgManifest.js",
+        revision: "9dfa03ce2ef5bc3aa9f0f8a5b3e7a0ba",
+        url: "/_next/static/media/5ec84f17416dda4d-s.woff2",
       },
       {
         revision: "7fe03906a543ce749e90e5a584560be0",
