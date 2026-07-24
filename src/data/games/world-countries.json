@@ -1,0 +1,17 @@
+{
+  "id": "world-countries",
+  "engineTemplate": "mcq",
+  "mode": "individual",
+  "title": "لف العالم (جغرافيا وتاريخ)",
+  "author": "Imhotep Tech",
+  "hasTimer": false,
+  "defaultTimerSeconds": 0,
+  "isTimerCustomizable": false,
+  "allowElimination": true,
+  "themeColor": "#0284c7",
+  "logo": "🌍",
+  "instructions": "جاهزين تلفوا العالم وتختبروا معلوماتكم في الجغرافيا والتاريخ؟\n\nالسن: +9 | الوقت: 20+ دقيقة | اللعيبة: +2\n\nالقوانين:\n1. هيظهر سؤال اختيارات عن الدول والجغرافيا والتاريخ والمعالم الشهيرة في العالم.\n2. السؤال مفتوح للكل.. أسرع واحد يجاوب الإجابة الصح بياخد النقطة!\n3. اللعيب اللي يجمع أكتر عدد نقط أو يصمد للاخر وميخرجش هو الفائز بلقب رحالة المجموعة!",
+  "turnStrategy": "open",
+  "allowPass": false,
+  "cardsFile": "world-countries-cards.json"
+}
