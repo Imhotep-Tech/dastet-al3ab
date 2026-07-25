@@ -2155,11 +2155,11 @@ This is generally NOT safe. Learn more at https://bit.ly/wb-precache`);
     precacheEntries: [
       {
         revision: "ecdcd1062da7b107d216cb9b9df8b1e3",
-        url: "/_next/static/QsgAhNMBHHyM9ZZ28QK-j/_buildManifest.js",
+        url: "/_next/static/Y735xffet_z_X7X95ht2t/_buildManifest.js",
       },
       {
         revision: "b6652df95db52feb4daf4eca35380933",
-        url: "/_next/static/QsgAhNMBHHyM9ZZ28QK-j/_ssgManifest.js",
+        url: "/_next/static/Y735xffet_z_X7X95ht2t/_ssgManifest.js",
       },
       {
         revision: null,
@@ -2193,7 +2193,7 @@ This is generally NOT safe. Learn more at https://bit.ly/wb-precache`);
       },
       {
         revision: null,
-        url: "/_next/static/chunks/app/layout-9f5a502cb00878e0.js",
+        url: "/_next/static/chunks/app/layout-0dfa24afbfac45dd.js",
       },
       {
         revision: null,
@@ -2248,7 +2248,7 @@ This is generally NOT safe. Learn more at https://bit.ly/wb-precache`);
         revision: null,
         url: "/_next/static/chunks/webpack-fb9cb60cb3339f75.js",
       },
-      { revision: null, url: "/_next/static/css/8bb61047c87a5477.css" },
+      { revision: null, url: "/_next/static/css/b4e84f35e2143488.css" },
       {
         revision: "cec73543deed2c5a2aad442c82408919",
         url: "/_next/static/media/01f0c602c274ea55-s.p.woff2",
