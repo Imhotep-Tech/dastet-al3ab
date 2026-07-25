@@ -1,6 +1,6 @@
 import { ReactNode } from "react";
 import Link from "next/link";
-import { ArrowRight, Info } from "lucide-react";
+import { ArrowRight, Info, Flag } from "lucide-react";
 import InstructionsModal from "@/components/InstructionsModal";
 import GameOverlay from "@/components/GameOverlay";
 import GameSetup from "@/components/GameSetup";
@@ -50,51 +50,77 @@ export default function BaseEngineLayout({ config, engineState, children }: Base
   }
 
   return (
-    <div className="flex flex-col min-h-[100dvh] bg-slate-950 overflow-hidden">
-      <header className="sticky top-0 z-10 flex items-center justify-between p-4 bg-slate-950/80 backdrop-blur-xl border-b border-slate-900">
-        <button onClick={() => setShowInstructions(true)} className="flex items-center gap-2 px-5 py-2.5 bg-slate-900 rounded-full text-slate-300 hover:text-white hover:border-slate-700 transition-all font-medium text-sm border border-slate-800 active:scale-95 cursor-pointer">
-          <Info className="w-4 h-4" /> تعليمات اللعبة
+    <div className="flex flex-col min-h-[100dvh] bg-[#070a12] text-slate-100 overflow-x-hidden selection:bg-brand-maroon/30">
+      {/* Sticky Header Nav */}
+      <header className="sticky top-0 z-20 flex items-center justify-between px-4 py-3 sm:px-6 sm:py-4 bg-slate-900/80 backdrop-blur-xl border-b border-white/10 shadow-lg">
+        <button 
+          onClick={() => setShowInstructions(true)} 
+          className="flex items-center gap-2 px-4 py-2.5 bg-slate-800/80 hover:bg-slate-700 rounded-full text-slate-200 hover:text-white transition-all font-bold text-xs sm:text-sm border border-white/10 active:scale-95 cursor-pointer min-h-[44px]"
+        >
+          <Info className="w-4 h-4 text-brand-bronze" /> 
+          <span>تعليمات اللعبة</span>
         </button>
 
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2.5">
           {!isGameOver && (
             <button
               onClick={finishGame}
-              className="flex items-center gap-2 px-5 py-2.5 bg-brand-maroon hover:bg-brand-maroon-hover text-brand-cream border border-brand-bronze/20 rounded-full font-bold text-sm active:scale-95 transition-all cursor-pointer"
+              className="flex items-center gap-1.5 px-4 py-2.5 bg-rose-950/40 hover:bg-rose-900/60 text-rose-300 border border-rose-800/50 rounded-full font-bold text-xs sm:text-sm active:scale-95 transition-all cursor-pointer min-h-[44px]"
             >
-              إنهاء اللعبة
+              <Flag className="w-3.5 h-3.5" />
+              <span>إنهاء</span>
             </button>
           )}
 
-          <Link href="/play" className="flex items-center gap-2 px-5 py-2.5 bg-slate-900 rounded-full text-slate-300 hover:text-white hover:border-slate-700 transition-all font-medium text-sm border border-slate-800 active:scale-95 cursor-pointer">
-            رجوع <ArrowRight className="w-4 h-4 rotate-180" />
+          <Link 
+            href="/play" 
+            className="flex items-center gap-1.5 px-4 py-2.5 bg-slate-800/80 hover:bg-slate-700 rounded-full text-slate-200 hover:text-white transition-all font-bold text-xs sm:text-sm border border-white/10 active:scale-95 cursor-pointer min-h-[44px]"
+          >
+            <span>خروج</span>
+            <ArrowRight className="w-4 h-4 rotate-180" />
           </Link>
         </div>
       </header>
 
-      <div className="w-full overflow-x-auto pb-6 pt-8 px-4 scrollbar-hide">
-        <div className="flex gap-4 w-max mx-auto">
-          {entities.map((ent: Entity, idx: number) => (
-            <div 
-              key={ent.id}
-              className={`flex flex-col items-center justify-center px-8 py-4 rounded-3xl border-2 transition-all duration-300 min-w-[140px] ${
-                ent.isEliminated 
-                  ? 'border-slate-950 bg-slate-950/20 opacity-40 grayscale' 
-                  : (idx === activeEntityIndex && turnStrategy === "sequential")
-                    ? 'border-current shadow-md scale-105 z-10 bg-slate-900' 
-                    : 'border-slate-950 bg-slate-900 scale-95 opacity-80'
-              }`}
-              style={{ borderColor: (idx === activeEntityIndex && turnStrategy === "sequential" && !ent.isEliminated) ? config.themeColor : undefined }}
-            >
-              <span className="text-sm font-bold text-slate-400 truncate max-w-[110px] mb-2">{ent.name}</span>
-              <span className="text-3xl font-black text-white">{ent.score}</span>
-              {ent.isEliminated && <span className="text-xs text-red-400 font-bold mt-2 bg-red-400/10 px-3 py-1 rounded-full">مقصى</span>}
-            </div>
-          ))}
+      {/* Scoreboard Carousel / Pills */}
+      <div className="w-full overflow-x-auto py-5 px-4 scrollbar-hide border-b border-white/5 bg-slate-950/40 backdrop-blur-sm">
+        <div className="flex gap-3.5 w-max mx-auto px-2">
+          {entities.map((ent: Entity, idx: number) => {
+            const isActive = idx === activeEntityIndex && turnStrategy === "sequential";
+            return (
+              <div 
+                key={ent.id}
+                className={`flex flex-col items-center justify-center px-6 py-3 rounded-2xl border transition-all duration-300 min-w-[125px] sm:min-w-[140px] relative ${
+                  ent.isEliminated 
+                    ? 'border-slate-900 bg-slate-950/30 opacity-40 grayscale' 
+                    : isActive
+                      ? 'border-white/40 shadow-xl scale-105 z-10 bg-slate-900/90' 
+                      : 'border-white/5 bg-slate-900/50 scale-95 opacity-80'
+                }`}
+                style={{ 
+                  boxShadow: isActive ? `0 0 20px -5px ${config.themeColor || '#6366f1'}` : undefined,
+                  borderColor: isActive ? (config.themeColor || '#6366f1') : undefined
+                }}
+              >
+                {isActive && (
+                  <span 
+                    className="absolute -top-2 px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider text-white shadow-md animate-pulse"
+                    style={{ backgroundColor: config.themeColor || '#801c27' }}
+                  >
+                    دورك الان
+                  </span>
+                )}
+                <span className="text-xs font-bold text-slate-350 truncate max-w-[110px] mb-1">{ent.name}</span>
+                <span className="text-2xl sm:text-3xl font-black text-white">{ent.score}</span>
+                {ent.isEliminated && <span className="text-[10px] text-red-400 font-bold mt-1 bg-red-950/40 px-2.5 py-0.5 rounded-full border border-red-800/40">مقصى</span>}
+              </div>
+            );
+          })}
         </div>
       </div>
 
-      <main className="flex-1 flex flex-col items-center justify-center p-6 gap-6 pb-12 w-full max-w-md mx-auto">
+      {/* Main Game Screen */}
+      <main className="flex-1 flex flex-col items-center justify-center p-4 sm:p-6 gap-6 pb-16 w-full max-w-md mx-auto">
         {!isGameOver ? children : <GameOver entities={entities} themeColor={config.themeColor} restartGame={restartGame} />}
       </main>
 

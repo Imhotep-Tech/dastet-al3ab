@@ -6,7 +6,7 @@ import { Play, Pause, RotateCcw, Volume2 } from "lucide-react";
 interface TimerProps {
   defaultSeconds: number;
   themeColor: string;
-  onTimeUp?: () => void; // Tell the parent engine when time is out
+  onTimeUp?: () => void;
 }
 
 export default function Timer({ defaultSeconds, themeColor: _themeColor, onTimeUp }: TimerProps) {
@@ -15,10 +15,9 @@ export default function Timer({ defaultSeconds, themeColor: _themeColor, onTimeU
   const stopBeepRef = useRef<(() => void) | null>(null);
   const audioCtxRef = useRef<AudioContext | null>(null);
 
-  // Prime Web Audio API on user interaction so autoplay policy allows sound
   const primeAudio = useCallback(() => {
     try {
-      const AudioCtx = window.AudioContext || (window as any).webkitAudioContext;
+      const AudioCtx = window.AudioContext || (window as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
       if (!AudioCtx) return;
       if (!audioCtxRef.current || audioCtxRef.current.state === "closed") {
         audioCtxRef.current = new AudioCtx();
@@ -41,7 +40,7 @@ export default function Timer({ defaultSeconds, themeColor: _themeColor, onTimeU
   const startBeepLoop = useCallback(() => {
     stopBeep();
     try {
-      const AudioCtx = window.AudioContext || (window as any).webkitAudioContext;
+      const AudioCtx = window.AudioContext || (window as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
       if (!AudioCtx) return;
       
       const ctx = audioCtxRef.current || new AudioCtx();
@@ -56,7 +55,6 @@ export default function Timer({ defaultSeconds, themeColor: _themeColor, onTimeU
       const playTone = () => {
         if (!active) return;
         try {
-          // Re-resume if suspended
           if (ctx.state === "suspended") {
             ctx.resume();
           }
@@ -65,10 +63,8 @@ export default function Timer({ defaultSeconds, themeColor: _themeColor, onTimeU
           const gain = ctx.createGain();
 
           osc.type = "sine";
-          // High, clear beep frequency (950Hz)
           osc.frequency.setValueAtTime(950, ctx.currentTime);
 
-          // Loud unmuted volume
           gain.gain.setValueAtTime(1.0, ctx.currentTime);
           gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.35);
 
@@ -82,7 +78,6 @@ export default function Timer({ defaultSeconds, themeColor: _themeColor, onTimeU
         }
       };
 
-      // Play immediately, then loop every 500ms
       playTone();
       const interval = setInterval(playTone, 500);
 
@@ -96,8 +91,9 @@ export default function Timer({ defaultSeconds, themeColor: _themeColor, onTimeU
   }, [stopBeep]);
 
   useEffect(() => {
-    // Re-initialize seconds if defaultSeconds changes
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setSeconds(defaultSeconds);
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setIsRunning(false);
     stopBeep();
   }, [defaultSeconds, stopBeep]);
@@ -109,12 +105,9 @@ export default function Timer({ defaultSeconds, themeColor: _themeColor, onTimeU
         setSeconds((prev) => prev - 1);
       }, 1000);
     } else if (isRunning && seconds === 0) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       setIsRunning(false);
-      
-      // Start continuous looping beep sound
       startBeepLoop();
-      
-      // Callback to engine
       if (onTimeUp) {
         onTimeUp();
       }
@@ -123,7 +116,6 @@ export default function Timer({ defaultSeconds, themeColor: _themeColor, onTimeU
     return () => clearInterval(timer);
   }, [isRunning, seconds, onTimeUp, startBeepLoop]);
 
-  // Clean up sound on unmount
   useEffect(() => {
     return () => {
       stopBeep();
@@ -151,72 +143,68 @@ export default function Timer({ defaultSeconds, themeColor: _themeColor, onTimeU
   const isLowTime = seconds <= 10 && seconds > 0;
   const isTimeUp = seconds === 0;
 
-  // Percentage of timer remaining
   const percentage = (seconds / defaultSeconds) * 100;
 
   return (
-    <div className={`w-full max-w-sm mx-auto flex flex-col items-center gap-5 p-5 bg-slate-900 border rounded-3xl shadow-md transition-all duration-300 ${
-      isTimeUp ? "border-red-500/80 shadow-lg shadow-red-950/50 ring-2 ring-red-500/30" : "border-slate-800"
+    <div className={`w-full max-w-sm mx-auto flex flex-col items-center gap-4 p-5 bg-slate-900/80 backdrop-blur-2xl border rounded-3xl shadow-xl transition-all duration-300 ${
+      isTimeUp ? "border-rose-500/80 shadow-lg shadow-rose-950/50 ring-2 ring-rose-500/30" : "border-white/10"
     }`}>
-      {/* Numerical time display */}
       <div className="flex flex-col items-center">
         <span 
-          className={`text-6xl font-black font-mono tracking-widest transition-colors duration-300 ${
+          className={`text-5xl sm:text-6xl font-black font-mono tracking-widest transition-colors duration-300 ${
             isTimeUp 
-              ? "text-red-500 animate-bounce" 
+              ? "text-rose-500 animate-bounce" 
               : isLowTime 
-                ? "text-red-400" 
-                : "text-slate-100"
+                ? "text-rose-400" 
+                : "text-white"
           }`}
         >
           {Math.floor(seconds / 60)}:{(seconds % 60).toString().padStart(2, "0")}
         </span>
         {isTimeUp ? (
-          <span className="text-red-400 text-sm font-bold uppercase tracking-wider mt-1 flex items-center gap-1.5 animate-pulse">
+          <span className="text-rose-400 text-xs font-bold uppercase tracking-wider mt-1 flex items-center gap-1.5 animate-pulse">
             <Volume2 className="w-4 h-4 animate-spin" />
             ⏰ انتهى الوقت!
           </span>
         ) : (
-          <span className="text-slate-500 text-xs font-semibold uppercase tracking-wider mt-1">المؤقت</span>
+          <span className="text-slate-400 text-[11px] font-bold uppercase tracking-wider mt-1">المؤقت</span>
         )}
       </div>
 
-      {/* Progress Bar */}
-      <div className="w-full h-2 bg-slate-950 rounded-full overflow-hidden border border-slate-800">
+      <div className="w-full h-2 bg-slate-950 rounded-full overflow-hidden border border-white/10">
         <div
           className={`h-full transition-all duration-1000 ease-linear rounded-full ${
             isTimeUp 
-              ? "bg-red-500" 
+              ? "bg-rose-500" 
               : isLowTime 
-                ? "bg-red-400" 
+                ? "bg-rose-400" 
                 : "bg-brand-maroon"
           }`}
           style={{ width: `${percentage}%` }}
         />
       </div>
 
-      {/* Control Buttons */}
       <div className="flex items-center gap-3 w-full">
         <button
           onClick={resetTimer}
-          className="p-4 bg-slate-800 hover:bg-slate-750 text-slate-350 hover:text-white rounded-2xl active:scale-95 transition-all cursor-pointer border border-slate-750"
+          className="p-3.5 bg-slate-800/80 hover:bg-slate-700 text-slate-300 hover:text-white rounded-2xl active:scale-95 transition-all cursor-pointer border border-white/10 min-h-[48px]"
           title="إعادة ضبط"
         >
-          <RotateCcw className="w-6 h-6" />
+          <RotateCcw className="w-5 h-5" />
         </button>
 
         <button
           onClick={toggleTimer}
-          className="flex-1 py-4.5 bg-brand-maroon hover:bg-brand-maroon-hover text-brand-cream border border-brand-bronze/20 rounded-2xl font-black text-xl flex items-center justify-center gap-2 shadow-md active:scale-95 transition-all cursor-pointer"
+          className="flex-1 py-3.5 bg-brand-maroon hover:bg-brand-maroon-hover text-brand-cream border border-brand-bronze/40 rounded-2xl font-black text-lg flex items-center justify-center gap-2 shadow-lg active:scale-[0.98] transition-all cursor-pointer min-h-[48px]"
         >
           {isRunning ? (
             <>
-              <Pause className="w-6 h-6 fill-current" />
+              <Pause className="w-5 h-5 fill-current" />
               <span>إيقاف مؤقت</span>
             </>
           ) : (
             <>
-              <Play className="w-6 h-6 fill-current" />
+              <Play className="w-5 h-5 fill-current" />
               <span>{isTimeUp ? "إعادة تشغيل" : "ابدأ العداد"}</span>
             </>
           )}

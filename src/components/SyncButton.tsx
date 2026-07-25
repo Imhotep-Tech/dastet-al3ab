@@ -1,4 +1,5 @@
 "use client";
+
 import { useState, useEffect } from "react";
 import { RefreshCw, WifiOff } from "lucide-react";
 
@@ -8,8 +9,9 @@ export default function SyncButton() {
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setMounted(true);
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setIsOffline(!navigator.onLine);
     const handleOnline = () => setIsOffline(false);
     const handleOffline = () => setIsOffline(true);
@@ -39,7 +41,7 @@ export default function SyncButton() {
       className={`flex items-center gap-2 px-4 py-2 rounded-full text-sm font-bold shadow-lg transition-all z-50 ${
         isOffline 
           ? "bg-slate-900 text-slate-500 border border-slate-800 cursor-not-allowed" 
-          : "bg-indigo-600/90 text-white hover:bg-indigo-500 border border-indigo-500/50 backdrop-blur-md hover:scale-105 active:scale-95"
+          : "bg-indigo-600/90 text-white hover:bg-indigo-500 border border-indigo-500/50 backdrop-blur-md hover:scale-105 active:scale-95 cursor-pointer"
       }`}
       title="مزامنة للحصول على أحدث الألعاب"
     >

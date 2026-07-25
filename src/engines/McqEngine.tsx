@@ -17,7 +17,6 @@ const isCorrectOption = (option: string, answer: string) => {
   const normAns = normalizeText(answer);
   if (normOpt === normAns) return true;
 
-  // Remove leading option identifiers like "A) ", "1. ", "B- "
   const strippedOpt = normOpt.replace(/^[a-d1-4][\.\)-]\s*/i, '');
   const strippedAns = normAns.replace(/^[a-d1-4][\.\)-]\s*/i, '');
   return strippedOpt === strippedAns || normOpt.includes(normAns) || normAns.includes(normOpt);
@@ -49,6 +48,12 @@ export default function McqEngine({ config }: GameProps) {
     setSelectedOption(null);
   }
 
+  const handleVibrate = () => {
+    if (typeof window !== "undefined" && "vibrate" in navigator) {
+      navigator.vibrate(20);
+    }
+  };
+
   const currentCard = deck[currentCardIndex];
   const cardQuestion = typeof currentCard === 'string' ? currentCard : (currentCard?.question || '');
   const cardAnswer = typeof currentCard === 'object' ? (currentCard?.answer || '') : '';
@@ -60,6 +65,7 @@ export default function McqEngine({ config }: GameProps) {
 
   const handleSelectOption = (opt: string) => {
     if (isRevealed) return;
+    handleVibrate();
     setSelectedOption(opt);
     setShowAnswer(true);
   };
@@ -68,13 +74,13 @@ export default function McqEngine({ config }: GameProps) {
     <BaseEngineLayout config={config} engineState={engineState}>
       <div className="text-center">
         {turnStrategy === "open" ? (
-          <h2 className="text-3xl font-black text-white mb-2" style={{ color: config.themeColor }}>
+          <h2 className="text-2xl sm:text-3xl font-black text-white mb-2" style={{ color: config.themeColor }}>
             سؤال مفتوح للجميع
           </h2>
         ) : (
           <>
-            <span className="text-slate-500 font-medium text-sm mb-2 block uppercase tracking-widest">الدور على</span>
-            <h2 className="text-4xl font-black text-white" style={{ color: config.themeColor }}>
+            <span className="text-slate-400 font-bold text-xs uppercase tracking-widest block mb-1">الدور على</span>
+            <h2 className="text-3xl sm:text-4xl font-black text-white drop-shadow-md" style={{ color: config.themeColor || "#c98a68" }}>
               {activeEntity?.name}
             </h2>
           </>
@@ -82,42 +88,44 @@ export default function McqEngine({ config }: GameProps) {
       </div>
 
       <div 
-        className="w-full bg-slate-900 border border-slate-800 rounded-[3rem] p-6 md:p-10 min-h-[300px] flex flex-col items-center justify-center text-center shadow-md relative overflow-hidden group"
+        className="w-full bg-slate-900/80 backdrop-blur-2xl border border-white/10 rounded-[2.5rem] p-6 sm:p-8 min-h-[300px] flex flex-col items-center justify-center text-center shadow-2xl relative overflow-hidden group hover:border-white/20 transition-all duration-300"
       >
-        <div className="absolute top-0 right-0 w-48 h-48 bg-white/5 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2 group-hover:scale-105 transition-transform duration-700 pointer-events-none"></div>
-        <div className="absolute bottom-0 left-0 w-48 h-48 bg-white/5 rounded-full blur-3xl translate-y-1/2 -translate-x-1/2 group-hover:scale-105 transition-transform duration-700 pointer-events-none"></div>
+        <div 
+          className="absolute top-0 right-0 w-48 h-48 rounded-full blur-3xl opacity-20 group-hover:opacity-35 transition-opacity duration-700 pointer-events-none"
+          style={{ backgroundColor: config.themeColor || "#801c27" }}
+        />
 
         <div className="z-10 flex flex-col items-center gap-6 w-full">
-          <p className="text-2xl md:text-3xl font-bold text-white leading-relaxed">
+          <p className="text-xl sm:text-2xl md:text-3xl font-bold text-white leading-relaxed">
             {cardQuestion}
           </p>
 
           {cardOptions ? (
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 w-full mt-2">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 w-full mt-2">
               {cardOptions.map((opt: string, i: number) => {
                 const isCorrect = isCorrectOption(opt, cardAnswer);
                 const isSelected = selectedOption === opt;
 
-                let optionClasses = "bg-slate-800/80 border-slate-700/50 text-slate-200 hover:bg-slate-750 hover:border-slate-500 cursor-pointer hover:scale-[1.01] active:scale-[0.99]";
+                let optionClasses = "bg-slate-950/70 border-white/10 text-slate-200 hover:bg-slate-800 hover:border-white/25 cursor-pointer active:scale-[0.98]";
                 let statusIcon = null;
 
                 if (isRevealed) {
                   if (isCorrect) {
-                    optionClasses = "bg-emerald-950/80 border-2 border-emerald-500 text-emerald-100 shadow-lg shadow-emerald-950/50 ring-2 ring-emerald-500/30 scale-[1.01]";
+                    optionClasses = "bg-emerald-950/90 border-2 border-emerald-500 text-emerald-100 shadow-xl shadow-emerald-950/50 ring-2 ring-emerald-500/30 scale-[1.02]";
                     statusIcon = (
                       <span className="w-7 h-7 rounded-full bg-emerald-500 text-slate-950 font-black flex items-center justify-center text-sm shrink-0 shadow-md">
                         ✓
                       </span>
                     );
                   } else if (isSelected) {
-                    optionClasses = "bg-rose-950/80 border-2 border-rose-500 text-rose-100 shadow-lg shadow-rose-950/50 ring-2 ring-rose-500/30";
+                    optionClasses = "bg-rose-950/90 border-2 border-rose-500 text-rose-100 shadow-xl shadow-rose-950/50 ring-2 ring-rose-500/30";
                     statusIcon = (
                       <span className="w-7 h-7 rounded-full bg-rose-500 text-white font-black flex items-center justify-center text-sm shrink-0 shadow-md">
                         ✕
                       </span>
                     );
                   } else {
-                    optionClasses = "bg-slate-900/40 border-slate-800 text-slate-500 opacity-40";
+                    optionClasses = "bg-slate-950/30 border-white/5 text-slate-600 opacity-40";
                   }
                 }
 
@@ -126,7 +134,7 @@ export default function McqEngine({ config }: GameProps) {
                     key={i}
                     disabled={isRevealed}
                     onClick={() => handleSelectOption(opt)}
-                    className={`w-full p-5 rounded-2xl border text-xl md:text-2xl font-bold shadow-sm transition-all duration-300 flex items-center justify-between gap-3 text-right ${optionClasses}`}
+                    className={`w-full p-4.5 rounded-2xl border text-lg sm:text-xl font-bold shadow-md transition-all duration-300 flex items-center justify-between gap-3 text-right min-h-[52px] ${optionClasses}`}
                   >
                     <span className="flex-1 text-center">{opt}</span>
                     {statusIcon}
@@ -136,26 +144,26 @@ export default function McqEngine({ config }: GameProps) {
             </div>
           ) : (
             showAnswer && (
-              <p className="text-3xl md:text-4xl font-black text-brand-bronze leading-tight mt-4">
+              <p className="text-2xl sm:text-3xl font-black text-brand-bronze leading-tight mt-3">
                 {cardAnswer}
               </p>
             )
           )}
 
           {isRevealed && cardOptions && (
-            <div className="mt-2 w-full py-3 px-5 rounded-2xl font-bold text-lg md:text-xl flex items-center justify-center gap-2 animate-in fade-in zoom-in duration-300">
+            <div className="mt-2 w-full py-3 px-4 rounded-2xl font-bold text-base sm:text-lg flex items-center justify-center gap-2 animate-in fade-in zoom-in duration-300">
               {selectedOption !== null ? (
                 isCorrectOption(selectedOption, cardAnswer) ? (
-                  <span className="text-emerald-400 bg-emerald-950/60 border border-emerald-500/40 px-6 py-2 rounded-xl">
+                  <span className="text-emerald-400 bg-emerald-950/80 border border-emerald-500/50 px-5 py-2 rounded-xl shadow-md">
                     ✨ إجابة صحيحة!
                   </span>
                 ) : (
-                  <span className="text-rose-400 bg-rose-950/60 border border-rose-500/40 px-6 py-2 rounded-xl">
+                  <span className="text-rose-400 bg-rose-950/80 border border-rose-500/50 px-5 py-2 rounded-xl shadow-md">
                     ❌ إجابة خاطئة!
                   </span>
                 )
               ) : (
-                <span className="text-brand-bronze bg-slate-800/80 border border-brand-bronze/30 px-6 py-2 rounded-xl">
+                <span className="text-brand-bronze bg-slate-950/80 border border-brand-bronze/40 px-5 py-2 rounded-xl shadow-md">
                   💡 الإجابة الصحيحة: {cardAnswer}
                 </span>
               )}
@@ -166,8 +174,8 @@ export default function McqEngine({ config }: GameProps) {
       
       {!isRevealed && (
         <button 
-          onClick={() => setShowAnswer(true)} 
-          className="w-full max-w-sm py-4 rounded-xl bg-brand-maroon hover:bg-brand-maroon-hover text-brand-cream border border-brand-bronze/20 font-bold text-xl shadow-md active:translate-y-0.5 transition-all cursor-pointer"
+          onClick={() => { handleVibrate(); setShowAnswer(true); }} 
+          className="w-full max-w-sm py-3.5 rounded-2xl bg-brand-maroon hover:bg-brand-maroon-hover text-brand-cream border border-brand-bronze/40 font-black text-lg shadow-xl active:scale-95 transition-all cursor-pointer min-h-[48px]"
         >
           كشف الإجابة
         </button>
@@ -178,39 +186,48 @@ export default function McqEngine({ config }: GameProps) {
       )}
 
       {turnStrategy === "open" ? (
-        <div className="w-full flex flex-col gap-4 mt-auto md:mt-0">
-          <p className="text-slate-400 text-sm font-medium text-center">اختر من أجاب بشكل صحيح:</p>
+        <div className="w-full flex flex-col gap-3 mt-auto">
+          <p className="text-slate-400 text-xs font-bold text-center">اختر من أجاب بشكل صحيح:</p>
           <div className="grid grid-cols-2 gap-3">
             {entities.map((ent, idx) => !ent.isEliminated && (
               <button
                 key={ent.id}
-                onClick={() => handleOpenScore(idx)}
-                className="py-4 rounded-xl bg-brand-maroon hover:bg-brand-maroon-hover text-brand-cream border border-brand-bronze/20 font-bold text-lg shadow-sm active:scale-95 transition-all cursor-pointer"
+                onClick={() => { handleVibrate(); handleOpenScore(idx); }}
+                className="py-3.5 px-4 rounded-2xl bg-brand-maroon hover:bg-brand-maroon-hover text-brand-cream border border-brand-bronze/30 font-bold text-base shadow-lg active:scale-95 transition-all cursor-pointer min-h-[48px]"
               >
                 {ent.name} (+1)
               </button>
             ))}
           </div>
           <button
-            onClick={skipCard}
-            className="w-full py-4 rounded-xl bg-slate-800 hover:bg-slate-750 text-slate-300 font-bold text-lg active:scale-95 transition-all cursor-pointer"
+            onClick={() => { handleVibrate(); skipCard(); }}
+            className="w-full py-3.5 rounded-2xl bg-slate-800/80 hover:bg-slate-700 text-slate-300 font-bold text-base active:scale-95 transition-all cursor-pointer min-h-[48px] border border-white/5"
           >
             لا أحد (تخطي السؤال)
           </button>
         </div>
       ) : (
-        <div className="w-full flex flex-col gap-3 mt-auto md:mt-0">
-          <div className="w-full flex gap-4">
-            <button onClick={() => handleScore(0)} className="flex-1 py-5 rounded-2xl bg-slate-800 hover:bg-slate-750 text-slate-300 hover:text-white font-bold text-2xl active:translate-y-0.5 transition-all cursor-pointer">
+        <div className="w-full flex flex-col gap-3 mt-auto">
+          <div className="w-full flex gap-3">
+            <button 
+              onClick={() => { handleVibrate(); handleScore(0); }} 
+              className="flex-1 py-4 rounded-2xl bg-slate-800/90 hover:bg-slate-700 text-slate-200 hover:text-white font-black text-xl sm:text-2xl active:scale-95 transition-all cursor-pointer min-h-[52px] border border-white/10 shadow-md"
+            >
               غلط / 0
             </button>
-            <button onClick={() => handleScore(1)} className="flex-1 py-5 rounded-2xl bg-brand-maroon hover:bg-brand-maroon-hover text-brand-cream border border-brand-bronze/20 font-bold text-2xl active:translate-y-0.5 transition-all shadow-md cursor-pointer">
+            <button 
+              onClick={() => { handleVibrate(); handleScore(1); }} 
+              className="flex-1 py-4 rounded-2xl bg-brand-maroon hover:bg-brand-maroon-hover text-brand-cream border border-brand-bronze/40 font-black text-xl sm:text-2xl active:scale-95 transition-all shadow-xl cursor-pointer min-h-[52px]"
+            >
               كسب / +1
             </button>
           </div>
           
           {config.allowPass && (
-            <button onClick={passTurn} className="w-full py-4 rounded-2xl bg-slate-800 border border-slate-750 hover:bg-slate-750 text-slate-300 font-bold text-lg active:scale-95 transition-all mt-2 cursor-pointer">
+            <button 
+              onClick={() => { handleVibrate(); passTurn(); }} 
+              className="w-full py-3.5 rounded-2xl bg-slate-900/90 border border-white/10 hover:bg-slate-800 text-slate-300 font-bold text-base active:scale-95 transition-all cursor-pointer min-h-[48px]"
+            >
               مرر السؤال للي بعده ➡️
             </button>
           )}
@@ -218,11 +235,13 @@ export default function McqEngine({ config }: GameProps) {
       )}
 
       {config.allowElimination && turnStrategy !== "open" && (
-        <button onClick={eliminateActive} className="w-full py-4 rounded-2xl bg-slate-900 text-red-500 hover:bg-red-650 hover:text-white font-bold text-lg border border-red-500/30 hover:border-red-500 transition-all active:scale-95 mt-2 cursor-pointer">
+        <button 
+          onClick={() => { handleVibrate(); eliminateActive(); }} 
+          className="w-full py-3.5 rounded-2xl bg-slate-950 text-rose-400 hover:bg-rose-950/60 hover:text-white font-bold text-base border border-rose-800/40 transition-all active:scale-95 cursor-pointer min-h-[48px]"
+        >
           خروج من اللعبة (إقصاء)
         </button>
       )}
     </BaseEngineLayout>
   );
 }
-
