@@ -1,17 +1,29 @@
 "use client";
 
 import React from "react";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import PortalNav from "@/components/PortalNav";
 import { useLanguage } from "@/i18n/LanguageContext";
 
 export default function PrivacyPolicyPage() {
-  const { language } = useLanguage();
+  const { t, language } = useLanguage();
   const isAr = language === "ar";
 
   return (
     <>
       <PortalNav />
-      <main className="max-w-4xl mx-auto p-4 sm:p-8 my-8 flex-1">
+      <main className="max-w-4xl mx-auto p-4 sm:p-8 my-4 flex-1">
+        <div className="mb-6 flex justify-start">
+          <Link
+            href="/play"
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-slate-900/90 hover:bg-slate-800 border border-slate-800 text-slate-200 hover:text-white text-sm font-bold transition-all shadow-md active:scale-95 cursor-pointer"
+          >
+            <ArrowRight className="w-4 h-4 rtl:rotate-0 ltr:rotate-180 text-brand-bronze" />
+            <span>{t("backToHome")}</span>
+          </Link>
+        </div>
+
         <div className="bg-slate-900 border border-slate-800 rounded-3xl p-6 sm:p-12 shadow-2xl relative overflow-hidden">
           <div className="absolute top-0 right-0 w-64 h-64 bg-indigo-500/5 blur-[80px] rounded-full pointer-events-none"></div>
 

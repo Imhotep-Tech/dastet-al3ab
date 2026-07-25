@@ -2154,14 +2154,6 @@ This is generally NOT safe. Learn more at https://bit.ly/wb-precache`);
   new eR({
     precacheEntries: [
       {
-        revision: "ecdcd1062da7b107d216cb9b9df8b1e3",
-        url: "/_next/static/Y735xffet_z_X7X95ht2t/_buildManifest.js",
-      },
-      {
-        revision: "b6652df95db52feb4daf4eca35380933",
-        url: "/_next/static/Y735xffet_z_X7X95ht2t/_ssgManifest.js",
-      },
-      {
         revision: null,
         url: "/_next/static/chunks/4bd1b696-215e5051988c3dde.js",
       },
@@ -2169,7 +2161,7 @@ This is generally NOT safe. Learn more at https://bit.ly/wb-precache`);
       { revision: null, url: "/_next/static/chunks/838-1c1512da77c19d3b.js" },
       {
         revision: null,
-        url: "/_next/static/chunks/app/%5BgameId%5D/page-57097789c1e26e3e.js",
+        url: "/_next/static/chunks/app/%5BgameId%5D/page-a5c4db8c9102844e.js",
       },
       {
         revision: null,
@@ -2177,11 +2169,11 @@ This is generally NOT safe. Learn more at https://bit.ly/wb-precache`);
       },
       {
         revision: null,
-        url: "/_next/static/chunks/app/_not-found/page-a032c1b6435edf6c.js",
+        url: "/_next/static/chunks/app/_not-found/page-022f9cb10a7f98d3.js",
       },
       {
         revision: null,
-        url: "/_next/static/chunks/app/creator/page-4feda82ee3b4da81.js",
+        url: "/_next/static/chunks/app/creator/page-d792297cde1504fe.js",
       },
       {
         revision: null,
@@ -2193,19 +2185,19 @@ This is generally NOT safe. Learn more at https://bit.ly/wb-precache`);
       },
       {
         revision: null,
-        url: "/_next/static/chunks/app/layout-0dfa24afbfac45dd.js",
+        url: "/_next/static/chunks/app/layout-2491a9a0a2249ddc.js",
       },
       {
         revision: null,
-        url: "/_next/static/chunks/app/page-afc72d22009af826.js",
+        url: "/_next/static/chunks/app/page-848d7d5c2e42f92f.js",
       },
       {
         revision: null,
-        url: "/_next/static/chunks/app/play/page-284a0b8d7b67d3da.js",
+        url: "/_next/static/chunks/app/play/page-4a7817532b518156.js",
       },
       {
         revision: null,
-        url: "/_next/static/chunks/app/privacy/page-2f849cf89553d327.js",
+        url: "/_next/static/chunks/app/privacy/page-a6f54cd7ccb8a6a5.js",
       },
       {
         revision: null,
@@ -2213,7 +2205,7 @@ This is generally NOT safe. Learn more at https://bit.ly/wb-precache`);
       },
       {
         revision: null,
-        url: "/_next/static/chunks/app/updates/page-de5c952adec07515.js",
+        url: "/_next/static/chunks/app/updates/page-31230362a8c4f4ee.js",
       },
       {
         revision: null,
@@ -2248,7 +2240,7 @@ This is generally NOT safe. Learn more at https://bit.ly/wb-precache`);
         revision: null,
         url: "/_next/static/chunks/webpack-fb9cb60cb3339f75.js",
       },
-      { revision: null, url: "/_next/static/css/b4e84f35e2143488.css" },
+      { revision: null, url: "/_next/static/css/2d1cd35551f42e5a.css" },
       {
         revision: "cec73543deed2c5a2aad442c82408919",
         url: "/_next/static/media/01f0c602c274ea55-s.p.woff2",
@@ -2260,6 +2252,14 @@ This is generally NOT safe. Learn more at https://bit.ly/wb-precache`);
       {
         revision: "9dfa03ce2ef5bc3aa9f0f8a5b3e7a0ba",
         url: "/_next/static/media/5ec84f17416dda4d-s.woff2",
+      },
+      {
+        revision: "ecdcd1062da7b107d216cb9b9df8b1e3",
+        url: "/_next/static/zYRSlyWHkZ1vZovG2l9r2/_buildManifest.js",
+      },
+      {
+        revision: "b6652df95db52feb4daf4eca35380933",
+        url: "/_next/static/zYRSlyWHkZ1vZovG2l9r2/_ssgManifest.js",
       },
       {
         revision: "7fe03906a543ce749e90e5a584560be0",
